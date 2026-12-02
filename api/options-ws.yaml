@@ -1905,13 +1905,13 @@ components:
             required: [statusCode, body, error]
         required: [resultType, market, data]
       examples:
-        - name: SelfTrade
+        - name: WouldMatch
           payload:
             resultType: createOrder
             market: BTC-3JUL26-55000-C
             data:
               statusCode: 400
-              body: self trade not allowed
+              body: post-only order would immediately match
               order:
                 contract: BTC-3JUL26-55000-C
                 orderId: 01KWMXCQCSQC1MN9NJ30TYZPKJ
@@ -1929,8 +1929,8 @@ components:
                 clientRequestId: 3e2c3bb4-be3f-4d05-9133-51d3a27b74ef
                 createRequestId: 3e2c3bb4-be3f-4d05-9133-51d3a27b74ef
               error:
-                code: "OPT-0104"
-                slug: CREATE_ORDER_SELF_TRADE
+                code: "OPT-0105"
+                slug: CREATE_ORDER_WOULD_MATCH
               clientRequestId: 3e2c3bb4-be3f-4d05-9133-51d3a27b74ef
 
     ModifyOrderRequest:

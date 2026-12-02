@@ -22,8 +22,6 @@ const (
 	// CodeCreateOrderReduceOnly is a reduce-only rule: no open position, or the quantity
 	// exceeds it.
 	CodeCreateOrderReduceOnly rails.Code = "PRP-0106"
-	// CodeCreateOrderSelfTrade is an order that would trade against one of your own.
-	CodeCreateOrderSelfTrade rails.Code = "PRP-0107"
 	// CodeCreateOrderPriceBand is a price too far from the mark or index price.
 	CodeCreateOrderPriceBand rails.Code = "PRP-0108"
 	// CodeCreateOrderConflict is an order whose state moved on while the command was in
@@ -77,8 +75,6 @@ const (
 	CodeCompleteFillOrderError rails.Code = "PRP-0311"
 	// CodeModifyOrderStateChanged is the original order filled or cancelled during the modify.
 	CodeModifyOrderStateChanged rails.Code = "PRP-0312"
-	// CodeModifyOrderSelfTrade is a replacement order that would trade against one of your own.
-	CodeModifyOrderSelfTrade rails.Code = "PRP-0313"
 	// CodeModifyOrderPriceBand is a modified price too far from the mark or index price.
 	CodeModifyOrderPriceBand rails.Code = "PRP-0314"
 	// CodeModifyOrderMarketHalted is the market's trading state not accepting modifies from
