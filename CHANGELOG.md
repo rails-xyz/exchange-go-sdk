@@ -7,9 +7,10 @@ and versions follow [semantic versioning](https://semver.org/).
 
 ### Removed
 
-- `options.CodeCreateOrderSelfTrade` and `options.CodeModifyOrderSelfTrade`. The exchange no
-  longer rejects an order that would trade against one of your own: it cancels your resting
-  order and keeps the new one.
+- `perps.CodeCreateOrderSelfTrade`, `perps.CodeModifyOrderSelfTrade`,
+  `options.CodeCreateOrderSelfTrade` and `options.CodeModifyOrderSelfTrade`. The exchange never
+  rejects an order that would trade against one of your own: it cancels your resting order and
+  keeps the new one.
 
 ## [1.6.0]
 
