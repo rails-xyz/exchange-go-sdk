@@ -3,6 +3,14 @@
 Notable changes to this module. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [semantic versioning](https://semver.org/).
 
+## [1.7.0]
+
+### Removed
+
+- `options.CodeCreateOrderSelfTrade` and `options.CodeModifyOrderSelfTrade`. The exchange no
+  longer rejects an order that would trade against one of your own: it cancels your resting
+  order and keeps the new one.
+
 ## [1.6.0]
 
 ### Changed

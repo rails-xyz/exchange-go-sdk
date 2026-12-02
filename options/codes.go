@@ -43,8 +43,6 @@ const (
 	CodeCreateOrderMarginRatioExceeded rails.Code = "OPT-0102"
 	// CodeCreateOrderMaxOpenOrders is the per-contract open-orders cap.
 	CodeCreateOrderMaxOpenOrders rails.Code = "OPT-0103"
-	// CodeCreateOrderSelfTrade is an order that would trade against one of your own.
-	CodeCreateOrderSelfTrade rails.Code = "OPT-0104"
 	// CodeCreateOrderWouldMatch is a post-only order that would take liquidity.
 	CodeCreateOrderWouldMatch rails.Code = "OPT-0105"
 	// CodeCreateOrderReduceOnly is a reduce-only order that would increase the position.
@@ -62,8 +60,6 @@ const (
 	CodeModifyOrderMarginRatioExceeded rails.Code = "OPT-0302"
 	// CodeModifyOrderMaxOpenOrders is the per-contract open-orders cap.
 	CodeModifyOrderMaxOpenOrders rails.Code = "OPT-0303"
-	// CodeModifyOrderSelfTrade is a new price that would trade against one of your own orders.
-	CodeModifyOrderSelfTrade rails.Code = "OPT-0304"
 	// CodeModifyOrderWouldMatch is a post-only order whose new price would take liquidity.
 	CodeModifyOrderWouldMatch rails.Code = "OPT-0305"
 	// CodeModifyOrderReduceOnly is a reduce-only order that would increase the position.
