@@ -21,7 +21,6 @@ const (
 )
 
 const (
-	// defaultMaxCooldown is the length of an order-creation ban.
 	defaultMaxCooldown = 5 * time.Minute
 	// accountTypeMarketMaker is the accountType claim of a market-maker token.
 	accountTypeMarketMaker = "market_maker"
@@ -73,10 +72,9 @@ func limitsForAccountType(accountType string) pace.Limits {
 	return DefaultLimits().windows()
 }
 
-// throttled recognises a rate limit or a creation ban, and how long it asked for. A 429 counts
-// without a code.
+// throttled recognises a rate limit, and how long it asked for. A 429 counts without a code.
 func throttled(err *rails.Error) (time.Duration, bool) {
-	throttle := err.StatusCode == 429 || err.Code == rails.CodeTooManyRequests || err.Code == CodeCreateOrderBanned
+	throttle := err.StatusCode == 429 || err.Code == rails.CodeTooManyRequests
 	if err.RetryAfter <= 0 || !throttle {
 		return 0, false
 	}
@@ -150,6 +148,6 @@ func (p *Pacer) Wait(ctx context.Context, class rails.OpClass, op string) error 
 	return p.engine.Wait(ctx, class, op)
 }
 
-// Observe implements [rails.Pacer]: a rate limit or a creation ban puts the class on cooldown
-// for its Retry-After, capped by [WithMaxCooldown]. A longer cooldown already running stands.
+// Observe implements [rails.Pacer]: a rate limit puts the class on cooldown for its
+// Retry-After, capped by [WithMaxCooldown]. A longer cooldown already running stands.
 func (p *Pacer) Observe(class rails.OpClass, err error) { p.engine.Observe(class, err) }

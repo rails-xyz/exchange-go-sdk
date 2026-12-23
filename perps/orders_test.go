@@ -396,17 +396,6 @@ func TestRejectionShapesMapToErrors(t *testing.T) {
 			want: rails.Error{StatusCode: 429, Message: "api call rate limit exceeded",
 				Slug: "TOO_MANY_REQUESTS", Code: "SYS-0003", RetryAfter: 5 * time.Second, APIQuotaUsed: 10001},
 		},
-		{
-			name: "barred from creating orders for a while",
-			data: map[string]any{
-				"statusCode": 403, "retryAfterSec": 300, "apiQuotaUsed": 1,
-				"body":  "user is banned from creating orders due to max open order limit, try again after 300 seconds",
-				"error": map[string]string{"slug": "FORBIDDEN", "code": "SYS-0004"},
-			},
-			want: rails.Error{StatusCode: 403, Slug: "FORBIDDEN", Code: "SYS-0004", RetryAfter: 300 * time.Second,
-				Message:      "user is banned from creating orders due to max open order limit, try again after 300 seconds",
-				APIQuotaUsed: 1},
-		},
 	}
 
 	for _, tc := range cases {

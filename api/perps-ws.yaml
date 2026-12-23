@@ -1104,7 +1104,7 @@ components:
             properties:
               statusCode:
                 type: integer
-                enum: [400, 403, 408, 409, 429, 500]
+                enum: [400, 408, 409, 429, 500]
                 description: Error status code
               body:
                 type: string
@@ -1175,19 +1175,6 @@ components:
                 slug: CREATE_ORDER_RECEIVE_WINDOW
                 code: "PRP-0103"
               apiQuotaUsed: 1
-              clientRequestId: 2f6635e5-bdab-4fbc-8e2e-21252d2219dc
-        - name: Banned
-          payload:
-            resultType: createOrder
-            market: ETH-USDT
-            data:
-              statusCode: 403
-              body: user is banned from creating orders due to max open order limit, try again after 300 seconds
-              error:
-                slug: CREATE_ORDER_BANNED
-                code: "PRP-0105"
-              apiQuotaUsed: 1
-              retryAfterSec: 300
               clientRequestId: 2f6635e5-bdab-4fbc-8e2e-21252d2219dc
         - name: ActivationTimeout
           payload:
@@ -1407,7 +1394,7 @@ components:
             properties:
               statusCode:
                 type: integer
-                enum: [400, 403, 404, 409, 429, 500]
+                enum: [400, 404, 409, 429, 500]
                 description: Error status code
               body:
                 type: string
@@ -1475,19 +1462,6 @@ components:
               error:
                 slug: MODIFY_ORDER_CONFLICT_ERROR
                 code: "PRP-0304"
-              clientRequestId: e1669c3d-a31b-43e3-8239-03da43c9ca73
-        - name: Banned
-          payload:
-            resultType: modifyOrder
-            market: ETH-USDT
-            data:
-              statusCode: 403
-              body: user is banned from creating orders due to max open order limit, try again after 300 seconds
-              error:
-                slug: CREATE_ORDER_BANNED
-                code: "PRP-0105"
-              apiQuotaUsed: 1
-              retryAfterSec: 300
               clientRequestId: e1669c3d-a31b-43e3-8239-03da43c9ca73
         - name: RateLimited
           payload:

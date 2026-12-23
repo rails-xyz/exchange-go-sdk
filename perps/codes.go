@@ -16,9 +16,6 @@ const (
 	CodeCreateOrderReceiveWindow rails.Code = "PRP-0103"
 	// CodeCreateOrderMaxOpenOrders is the per-market open-orders cap.
 	CodeCreateOrderMaxOpenOrders rails.Code = "PRP-0104"
-	// CodeCreateOrderBanned is an order creation ban in force; RetryAfter says for how long.
-	// A modifyOrder is refused with it too.
-	CodeCreateOrderBanned rails.Code = "PRP-0105"
 	// CodeCreateOrderReduceOnly is a reduce-only rule: no open position, or the quantity
 	// exceeds it.
 	CodeCreateOrderReduceOnly rails.Code = "PRP-0106"

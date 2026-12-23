@@ -127,8 +127,8 @@ func TestPacerReleasesTheBookingWhenTheCallerGivesUp(t *testing.T) {
 	assert.NoError(t, p.Wait(ctx, perps.ClassOrderCreate, "createOrder"))
 }
 
-// A rate limit or a creation ban holds its class back for the Retry-After plus a margin, capped;
-// any other failure changes nothing.
+// A rate limit holds its class back for the Retry-After plus a margin, capped; any other
+// failure changes nothing.
 func TestPacerCoolsDownOnTheExchangesWord(t *testing.T) {
 	const margin = 250 * time.Millisecond
 	cases := map[string]struct {
@@ -141,10 +141,6 @@ func TestPacerCoolsDownOnTheExchangesWord(t *testing.T) {
 		},
 		"429 past the cap": {
 			err:  &rails.Error{StatusCode: 429, Code: rails.CodeTooManyRequests, RetryAfter: 10 * time.Minute},
-			want: 5 * time.Minute,
-		},
-		"creation ban": {
-			err:  &rails.Error{StatusCode: 403, Code: perps.CodeCreateOrderBanned, RetryAfter: 300 * time.Second},
 			want: 5 * time.Minute,
 		},
 		"429 without a Retry-After": {
