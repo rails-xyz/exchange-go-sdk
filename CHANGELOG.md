@@ -3,6 +3,14 @@
 Notable changes to this module. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [semantic versioning](https://semver.org/).
 
+## [1.8.0]
+
+### Removed
+
+- `perps.CodeCreateOrderBanned`. The exchange no longer bans an account from creating orders for
+  reaching the open-orders cap: each create over the cap fails with
+  `perps.CodeCreateOrderMaxOpenOrders`.
+
 ## [1.7.0]
 
 ### Removed

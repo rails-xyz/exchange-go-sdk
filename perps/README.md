@@ -146,9 +146,7 @@ ceiling. `CancelAllOrders`, `Ping`, connecting, subscribing, the snapshots and t
 budgets of each account type; the pacer starts on the default and `WithLimitsFromToken` switches
 to the one your token's account type names. `WithLimits` lays your own ceilings over the preset.
 
-The pacer treats a refusal of creates for a while (`perps.CodeCreateOrderBanned`) as a rate
-limit on the create class, and a rate limit the gateway reports outside any command as one on
-every class.
+The pacer treats a rate limit the gateway reports outside any command as one on every class.
 
 ## Events and streams
 
@@ -207,8 +205,8 @@ if errors.As(err, &apiErr) {
 	switch apiErr.Code {
 	case perps.CodeCreateOrderInsufficientBalance:
 		// reduce size
-	case perps.CodeCreateOrderMaxOpenOrders, perps.CodeCreateOrderBanned:
-		// stop creating for apiErr.RetryAfter
+	case perps.CodeCreateOrderMaxOpenOrders:
+		// wait for an open order to fill, or cancel one, before creating again
 	case rails.CodeTooManyRequests:
 		time.Sleep(apiErr.RetryAfter)
 	case rails.CodeRequestTimeout, rails.CodeServerError:

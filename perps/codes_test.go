@@ -29,7 +29,6 @@ var knownCodes = map[rails.Code]struct{}{
 	perps.CodeCreateOrderInvalidTrade:        {},
 	perps.CodeCreateOrderReceiveWindow:       {},
 	perps.CodeCreateOrderMaxOpenOrders:       {},
-	perps.CodeCreateOrderBanned:              {},
 	perps.CodeCreateOrderReduceOnly:          {},
 	perps.CodeCreateOrderPriceBand:           {},
 	perps.CodeCreateOrderConflict:            {},
